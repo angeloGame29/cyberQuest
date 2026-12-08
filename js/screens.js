@@ -1,5 +1,6 @@
 // Telas: cada função devolve o HTML da tela
 const Run = {}; // estado da missão em andamento
+const Me = { tab: 'look', slot: 'top' }; // aba e categoria abertas no perfil
 const pct = n => Math.round(n * 100);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -31,6 +32,7 @@ const Screens = {
         <div class="info"><h1>Olá, ${esc(d.name)}!</h1>
           <p class="muted">Nível ${State.level()} · ${d.xp} XP · faltam ${XP_PER_LEVEL - (d.xp % XP_PER_LEVEL)} XP para o próximo nível</p>
           <div class="bar" style="margin-top:10px"><i style="width:${pct(State.lvPct())}%"></i></div></div>
+        <button class="btn alt sm" data-a="go" data-s="me">✏️ Editar avatar</button>
         <div class="stats">
           <div class="stat"><b>${doneN}</b><span>Missões concluídas</span></div>
           <div class="stat"><b>${d.ach.length}/${ACHIEVEMENTS.length}</b><span>Conquistas</span></div>
@@ -111,6 +113,104 @@ const Screens = {
         <button class="btn alt" data-a="go" data-s="dash">VOLTAR À CENTRAL</button>
         <button class="btn" data-a="nextm">PRÓXIMA MISSÃO</button></div>
     </section>`;
+  },
+
+  missions() {
+    const d = State.d, doneN = State.doneN(), goals = State.goalItems(), ready = goals.filter(g => g.done && !g.claimed).length;
+    return `<section class="screen">
+      <h1>🎯 Missões</h1>
+      <p class="muted">Complete missões, diárias e metas para ganhar XP e bônus 🪙. Use os bônus na loja do <a href="#" data-a="go" data-s="me" class="lnk">Perfil</a>.</p>
+      <div class="grid3" style="margin-top:14px">
+        <div class="card stat"><b>${doneN}/${MISSIONS.length}</b><span>Missões da campanha</span></div>
+        <div class="card stat"><b>${State.dailyItems().filter(x => x.claimed).length}/${State.dailyItems().length}</b><span>Diárias resgatadas hoje</span></div>
+        <div class="card stat"><b>${ready ? '🎁 ' + ready : goals.filter(g => g.claimed).length + '/' + goals.length}</b><span>${ready ? 'Metas para resgatar' : 'Metas concluídas'}</span></div>
+      </div>
+      <h2>Campanha</h2>
+      <div class="grid3">${MISSIONS.map((m, i) => this.mcard(m, i)).join('')}</div>
+      <h2>Missões diárias</h2>
+      <p class="muted" style="margin:-6px 0 12px">Cada missão resgatada dá +${DAILY_REWARD.xp} XP e +${DAILY_REWARD.bonus} 🪙. Novas missões todo dia.</p>
+      <div class="grid3">${State.dailyItems().map(x => this.dcard(x)).join('')}</div>
+      <h2>Metas</h2>
+      <p class="muted" style="margin:-6px 0 12px">Objetivos de longo prazo com recompensas maiores.</p>
+      <div class="grid3">${goals.map(g => this.gcard(g)).join('')}</div>
+    </section>`;
+  },
+  gcard(g) {
+    const r = g.reward, txt = [r.xp ? '+' + r.xp + ' XP' : '', r.bonus ? '+' + r.bonus + ' 🪙' : ''].filter(Boolean).join(' e ');
+    const btn = g.claimed ? '<button class="btn sm wide" disabled>✅ Resgatada</button>'
+      : g.done ? `<button class="btn sm wide" data-a="claimg" data-id="${g.id}">🎁 RESGATAR ${txt}</button>`
+        : `<button class="btn ghost sm wide" disabled>Recompensa: ${txt}</button>`;
+    return `<div class="card daily ${g.claimed ? 'gdone' : ''}"><h3>${g.icon} ${g.txt}</h3>
+      <div class="bar"><i style="width:${pct(g.cur / g.goal)}%"></i></div>
+      <p class="muted" style="margin-bottom:10px">${g.cur} / ${g.goal}</p>${btn}</div>`;
+  },
+
+  me() {
+    const d = State.d, t = Me.tab;
+    const tabs = [['look', '🎨 Aparência'], ['shop', '🛍️ Loja'], ['cfg', '⚙️ Configurações']];
+    const body = t === 'shop' ? this.shop() : t === 'cfg' ? this.settings() : this.look();
+    return `<section class="screen">
+      <h1>👤 Perfil</h1>
+      <div class="me">
+        <div class="card glow mepre">
+          <div class="bigav">${State.avatar()}</div>
+          <h3>${esc(d.name)}</h3><p class="muted">Nível ${State.level()} · ${d.xp} XP</p>
+          <div class="bar" style="margin:10px 0"><i style="width:${pct(State.lvPct())}%"></i></div>
+          <p class="coins">🪙 ${d.bonus} bônus</p>
+        </div>
+        <div class="card">
+          <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button class="tab ${k === t ? 'on' : ''}" role="tab" aria-selected="${k === t}" data-a="tab" data-t="${k}">${n}</button>`).join('')}</div>
+          ${body}
+        </div>
+      </div>
+    </section>`;
+  },
+  look() {
+    const L = State.d.avatar;
+    const pick = (k, list) => `<div class="opts-row">${list.map(o => `<button class="pick ${String(L[k]) === String(o.id) ? 'on' : ''}" data-a="look" data-k="${k}" data-v="${o.id}">${o.name}</button>`).join('')}</div>`;
+    const sw = (k, list) => `<div class="opts-row">${list.map(o => `<button class="sw ${L[k] === o.id ? 'on' : ''}" style="background:${o.c}" title="${o.name}" aria-label="${o.name}" aria-pressed="${L[k] === o.id}" data-a="look" data-k="${k}" data-v="${o.id}"></button>`).join('')}</div>`;
+    const chars = AVATARS.map(a => {
+      const on = Object.keys(a.look).every(k => L[k] === a.look[k]);
+      return `<button class="char ${on ? 'on' : ''}" data-a="preset" data-id="${a.id}">${State.avatar(Object.assign({}, L, a.look))}<span>${a.name}</span></button>`;
+    }).join('');
+    return `<h3 class="sub">Personagens</h3><p class="muted">Escolha um personagem pronto e depois ajuste os detalhes. Suas roupas e acessórios continuam.</p>
+      <div class="chars">${chars}</div>
+      <h3 class="sub">Tom de pele</h3>${sw('skin', SKINS)}
+      <h3 class="sub">Cabelo</h3>${pick('hair', HAIR_STYLES)}
+      <h3 class="sub">Cor do cabelo e da barba</h3>${sw('hc', HAIR_COLORS)}
+      <h3 class="sub">Barba</h3>${pick('beard', BEARDS)}
+      <h3 class="sub">Expressão</h3>${pick('face', FACES)}`;
+  },
+  shop() {
+    const slot = SLOTS.find(x => x.id === Me.slot) || SLOTS[0];
+    const chips = SLOTS.map(x => `<button class="tab sm ${x.id === slot.id ? 'on' : ''}" data-a="slot" data-id="${x.id}">${x.icon} ${x.name}</button>`).join('');
+    return `<p class="muted">Você tem <b class="coins">🪙 ${State.d.bonus}</b>. Ganhe mais completando missões, diárias e metas.</p>
+      <div class="tabs chips">${chips}</div>
+      <div class="grid3 shop">${SHOP.filter(i => i.slot === slot.id).map(i => this.shopCard(i)).join('')}</div>`;
+  },
+  shopCard(i) {
+    const own = State.owns(i.id), worn = State.worn(i.id), slot = SLOTS.find(x => x.id === i.slot);
+    const lock = !own && i.lvl && State.level() < i.lvl;
+    const prev = State.avatar(Object.assign({}, State.d.avatar, { [i.slot]: i.id }));
+    const btn = worn ? (slot.none ? `<button class="btn alt sm wide" data-a="equip" data-id="${i.id}">REMOVER</button>` : '<button class="btn sm wide" disabled>✅ EM USO</button>')
+      : own ? `<button class="btn sm wide" data-a="equip" data-id="${i.id}">EQUIPAR</button>`
+        : lock ? `<button class="btn sm wide" disabled>🔒 NÍVEL ${i.lvl}</button>`
+          : `<button class="btn sm wide" data-a="buy" data-id="${i.id}">COMPRAR · 🪙 ${i.price}</button>`;
+    return `<div class="card item ${worn ? 'worn' : ''} ${own ? '' : 'new'}"><div class="prev">${prev}</div>
+      <h3>${i.name}</h3><p class="muted">${worn ? 'Em uso' : own ? 'Na sua coleção' : i.price + ' 🪙' + (i.lvl ? ' · nível ' + i.lvl : '')}</p>${btn}</div>`;
+  },
+  settings() {
+    const d = State.d;
+    const tg = (k, on, label, desc) => `<div class="setrow"><div><b>${label}</b><p class="muted">${desc}</p></div>
+      <button class="toggle ${on ? 'on' : ''}" role="switch" aria-checked="${on}" aria-label="${label}" data-a="set" data-k="${k}"><i></i></button></div>`;
+    return `<h3 class="sub">Codinome</h3>
+      <div class="row"><input id="newname" class="field" maxlength="16" autocomplete="off" value="${esc(d.name)}" aria-label="Codinome" style="flex:1;min-width:180px;margin:0"><button class="btn" data-a="rename">SALVAR</button></div>
+      <h3 class="sub">Preferências</h3>
+      ${tg('sound', d.sound, '🔊 Sons', 'Efeitos sonoros do jogo.')}
+      ${tg('effects', d.effects, '✨ Efeitos visuais', 'Confete e flashes de acerto e erro.')}
+      ${tg('bigtext', d.bigtext, '🔠 Texto grande', 'Aumenta as letras para ler com mais conforto.')}
+      <h3 class="sub">Dados</h3>
+      <button class="btn ghost sm" data-a="resetq">Apagar progresso</button>`;
   },
 
   profile() {

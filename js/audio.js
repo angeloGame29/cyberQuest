@@ -20,4 +20,3 @@ const Sound = {
   win() { this.seq([523, 659, 784, 1047, 1319], .22, 'triangle', .11); },
   level() { this.seq([392, 523, 659, 784, 1047], .2, 'square', .09, .07); }
 };
-s

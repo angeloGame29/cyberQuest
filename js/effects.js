@@ -1,15 +1,19 @@
 // Animações de acerto/erro, confete, avisos e janelas
 const FX = {
+  on() { return !State.d || State.d.effects !== false; },
   good(el) {
+    if (!this.on()) return;
     const f = document.createElement('div'); f.className = 'flash-ok'; document.body.appendChild(f); setTimeout(() => f.remove(), 700);
     const s = document.getElementById('scene'); if (s) { s.classList.remove('okpulse'); void s.offsetWidth; s.classList.add('okpulse'); }
     this.confetti(26);
   },
   bad() {
+    if (!this.on()) return;
     const f = document.createElement('div'); f.className = 'flash-bad'; document.body.appendChild(f); setTimeout(() => f.remove(), 500);
     const s = document.getElementById('scene'); if (s) { s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); }
   },
   confetti(n) {
+    if (!this.on()) return;
     const cols = ['#00D9FF', '#00E676', '#7952E8', '#FFC107', '#F5F7FA'];
     for (let i = 0; i < n; i++) {
       const c = document.createElement('i'); c.className = 'confetti';

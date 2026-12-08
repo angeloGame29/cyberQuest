@@ -164,7 +164,14 @@ body:not(.logged) #nav {
   font-size: 2.6rem;
   background: var(--blue);
   border: 3px solid var(--cyan);
-  flex: none
+  flex: none;
+  overflow: hidden
+}
+
+.avatar .avsvg {
+  width: 100%;
+  height: 100%;
+  margin-top: 6px
 }
 
 .hero .info {
@@ -331,6 +338,33 @@ body:not(.logged) #nav {
   animation: pop .6s
 }
 
+/* perfil (aparência, loja e configurações) */
+.me {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--gap);
+  align-items: start;
+  margin-top: 14px
+}
+
+.mepre {
+  text-align: center;
+  position: sticky;
+  top: 16px
+}
+
+.bigav {
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 30%, #17406f, var(--panel));
+  padding: 10px 24px 0;
+  margin-bottom: 12px;
+  overflow: hidden
+}
+
+.shop {
+  margin-top: 12px
+}
+
 /* profile */
 .hist li {
   padding: 10px 0;
@@ -344,6 +378,14 @@ body:not(.logged) #nav {
 
 /* responsive */
 @media (max-width:1024px) {
+  .me {
+    grid-template-columns: 220px 1fr
+  }
+
+  .chars {
+    grid-template-columns: repeat(3, 1fr)
+  }
+
   .grid3 {
     grid-template-columns: repeat(2, 1fr)
   }
@@ -357,7 +399,34 @@ body:not(.logged) #nav {
   }
 }
 
+html.bigtext {
+  font-size: 18px
+}
+
 @media (max-width:768px) {
+  .me {
+    grid-template-columns: 1fr
+  }
+
+  .mepre {
+    position: static;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    column-gap: 14px;
+    text-align: left;
+    align-items: center
+  }
+
+  .mepre .bigav {
+    grid-row: 1 / 5;
+    padding: 6px 8px 0;
+    margin: 0
+  }
+
+  .mepre .bar {
+    margin: 6px 0 !important
+  }
+
   #nav {
     position: fixed;
     inset: auto 0 0 0;
@@ -378,8 +447,8 @@ body:not(.logged) #nav {
   #nav button {
     flex-direction: column;
     gap: 0;
-    font-size: .7rem;
-    padding: 4px 10px;
+    font-size: .62rem;
+    padding: 4px 6px;
     min-height: 56px
   }
 
@@ -409,6 +478,10 @@ body:not(.logged) #nav {
   }
 
   .grid4.medals {
+    grid-template-columns: repeat(2, 1fr)
+  }
+
+  .grid3.shop {
     grid-template-columns: repeat(2, 1fr)
   }
 }

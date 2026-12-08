@@ -217,6 +217,15 @@
     box-shadow: 0 0 18px rgba(121, 82, 232, .4)
 }
 
+#toasts {
+    position: fixed;
+    top: 64px;
+    right: 16px;
+    z-index: 60;
+    width: min(360px, calc(100vw - 32px));
+    pointer-events: none
+}
+
 .toast {
     background: var(--panel2);
     border: 1px solid var(--cyan);
@@ -263,3 +272,224 @@
 .modal .row .btn {
     flex: 1
 }
+
+/* avatar, perfil e loja */
+.avsvg {
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line)
+}
+
+.tab {
+    padding: 0 16px;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    font-weight: 700;
+    color: var(--gray);
+    transition: border-color .15s, color .15s
+}
+
+.tab.sm {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: .85rem
+}
+
+.tab:hover,
+.tab.on {
+    border-color: var(--cyan);
+    color: var(--white)
+}
+
+.tab.on {
+    background: var(--blue)
+}
+
+.tabs.chips {
+    border-bottom: 0;
+    padding-bottom: 0
+}
+
+.sub {
+    font-size: .95rem;
+    color: var(--cyan);
+    margin: 20px 0 8px
+}
+
+.sub:first-child {
+    margin-top: 4px
+}
+
+.opts-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.pick {
+    padding: 0 14px;
+    min-height: 42px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    font-weight: 600;
+    font-size: .88rem;
+    transition: border-color .15s, transform .15s
+}
+
+.pick:hover {
+    border-color: var(--cyan)
+}
+
+.pick.on {
+    border-color: var(--green);
+    background: rgba(0, 230, 118, .14)
+}
+
+.sw {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid var(--line);
+    transition: transform .15s
+}
+
+.sw:hover {
+    transform: scale(1.1)
+}
+
+.sw.on {
+    border-color: var(--white);
+    box-shadow: 0 0 0 3px var(--green)
+}
+
+.chars {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 10px
+}
+
+.char {
+    padding: 6px 4px 8px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    font-weight: 700;
+    font-size: .82rem;
+    text-align: center;
+    transition: border-color .15s, transform .15s
+}
+
+.char:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px)
+}
+
+.char.on {
+    border-color: var(--green);
+    background: rgba(0, 230, 118, .14)
+}
+
+.char span {
+    display: block;
+    margin-top: 2px
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px
+}
+
+.item .prev {
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 30%, #17406f, var(--panel));
+    padding: 8px 18px 0;
+    overflow: hidden
+}
+
+.item p {
+    font-size: .85rem;
+    flex: 1
+}
+
+.item.worn {
+    border-color: var(--green);
+    box-shadow: 0 0 16px rgba(0, 230, 118, .25)
+}
+
+.item.new .prev {
+    filter: saturate(.85)
+}
+
+.coins {
+    color: var(--yellow);
+    font-weight: 700
+}
+
+.setrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.setrow p {
+    font-size: .85rem
+}
+
+.toggle {
+    flex: none;
+    position: relative;
+    width: 56px;
+    height: 32px;
+    border-radius: 99px;
+    background: #25405f;
+    border: 2px solid var(--line);
+    transition: background .2s
+}
+
+.toggle i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    transition: transform .2s
+}
+
+.toggle.on {
+    background: var(--green);
+    border-color: var(--green)
+}
+
+.toggle.on i {
+    transform: translateX(24px)
+}
+
+.lnk {
+    color: var(--cyan);
+    font-weight: 700
+}
+
+.daily.gdone {
+    opacity: .7
+}
+

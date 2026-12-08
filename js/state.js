@@ -2,17 +2,58 @@
 const State = {
   KEY: 'cyberquest_v1', d: null,
   today() { const t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); },
-  fresh() { return { name: '', xp: 0, bonus: 3, done: {}, best: {}, ach: [], history: [], lastLogin: '', daily: null, sound: true }; },
+  fresh() {
+    return {
+      name: '', xp: 0, bonus: 3, done: {}, best: {}, ach: [], history: [], lastLogin: '', daily: null, sound: true,
+      avatar: Object.assign({}, DEFAULT_LOOK), owned: DEFAULT_OWNED.slice(), goals: [], stats: { claimed: 0, bought: 0 }, effects: true, bigtext: false
+    };
+  },
   load() {
     try { this.d = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { this.d = null; }
     if (!this.d) this.d = this.fresh();
+    this.migrate();
     this.rollDaily();
+  },
+  // completa campos novos em progresso salvo por versões anteriores
+  migrate() {
+    const f = this.fresh();
+    Object.keys(f).forEach(k => { if (this.d[k] === undefined) this.d[k] = f[k]; });
+    this.d.avatar = Object.assign({}, DEFAULT_LOOK, this.d.avatar);
+    this.d.stats = Object.assign({ claimed: 0, bought: 0 }, this.d.stats);
+    DEFAULT_OWNED.forEach(id => { if (!this.d.owned.includes(id)) this.d.owned.push(id); });
   },
   save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.d)); } catch (e) { } },
   reset() { try { localStorage.removeItem(this.KEY); } catch (e) { } this.d = this.fresh(); this.rollDaily(); },
   level() { return Math.floor(this.d.xp / XP_PER_LEVEL) + 1; },
   lvPct() { return (this.d.xp % XP_PER_LEVEL) / XP_PER_LEVEL; },
-  avatar() { const n = this.d.name || 'A'; return AVATARS[n.charCodeAt(0) % AVATARS.length]; },
+  avatar(look) { return Avatar.render(look || this.d.avatar); },
+  doneN() { return MISSIONS.filter(m => this.d.done[m.id]).length; },
+  // ----- perfil e loja -----
+  setLook(k, v) { this.d.avatar[k] = v; this.save(); },
+  setPreset(id) { const a = AVATARS.find(x => x.id === id); if (a) { Object.assign(this.d.avatar, a.look); this.save(); } },
+  owns(id) { return this.d.owned.includes(id); },
+  worn(id) { const i = Avatar.item(id); return !!i && this.d.avatar[i.slot] === id; },
+  // devolve 'ok' ou o motivo da recusa: owned | level | coins
+  buy(id) {
+    const i = Avatar.item(id); if (!i) return 'none';
+    if (this.owns(id)) return 'owned';
+    if (i.lvl && this.level() < i.lvl) return 'level';
+    if (this.d.bonus < i.price) return 'coins';
+    this.d.bonus -= i.price; this.d.owned.push(id); this.d.stats.bought++; this.d.avatar[i.slot] = id;
+    const news = [];
+    [this.unlock('style'), this.d.owned.length >= 8 ? this.unlock('closet') : null].forEach(a => { if (a) news.push(a); });
+    this.save(); return { news };
+  },
+  // coloca o item; se já estiver usando, tira (só slots que aceitam ficar vazios)
+  equip(id) {
+    const i = Avatar.item(id); if (!i || !this.owns(id)) return;
+    const slot = SLOTS.find(x => x.id === i.slot);
+    this.d.avatar[i.slot] = this.d.avatar[i.slot] === id && slot.none ? null : id;
+    this.save();
+  },
+  goalItems() {
+    return GOALS.map(g => { const v = Math.min(g.v(this), g.goal); return Object.assign({}, g, { cur: v, done: v >= g.goal, claimed: this.d.goals.includes(g.id) }); });
+  },
   addBonus(n) { this.d.bonus += n; this.save(); },
   rollDaily() {
     const t = this.today();
