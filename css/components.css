@@ -1,0 +1,265 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-family: var(--f-title);
+    font-weight: 800;
+    font-size: .85rem;
+    background: var(--green);
+    color: #04210f;
+    box-shadow: 0 0 18px rgba(0, 230, 118, .35);
+    transition: transform .15s, filter .15s
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1)
+}
+
+.btn:active {
+    transform: scale(.97)
+}
+
+.btn.alt {
+    background: transparent;
+    color: var(--cyan);
+    border: 2px solid var(--cyan);
+    box-shadow: none
+}
+
+.btn.ghost {
+    background: var(--panel2);
+    color: var(--white);
+    box-shadow: none;
+    border: 1px solid var(--line)
+}
+
+.btn.sm {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: .75rem
+}
+
+.btn.wide {
+    width: 100%
+}
+
+.btn[disabled] {
+    background: #25405f;
+    color: var(--gray);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none
+}
+
+.card {
+    background: linear-gradient(160deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35)
+}
+
+.card.glow {
+    border-color: var(--cyan);
+    box-shadow: 0 0 22px rgba(0, 217, 255, .18)
+}
+
+.bar {
+    height: 12px;
+    border-radius: 99px;
+    background: #14304f;
+    overflow: hidden
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    transition: width .6s ease
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 99px;
+    font-size: .72rem;
+    font-weight: 700;
+    color: #04101e
+}
+
+.badge.facil {
+    background: var(--green)
+}
+
+.badge.medio {
+    background: var(--yellow)
+}
+
+.badge.dificil {
+    background: var(--red)
+}
+
+.chip {
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    font-weight: 700;
+    font-size: .9rem
+}
+
+.chip.bonus {
+    border-color: var(--yellow);
+    color: var(--yellow)
+}
+
+.stat {
+    text-align: center
+}
+
+.stat b {
+    display: block;
+    font-family: var(--f-title);
+    font-size: 1.5rem;
+    color: var(--cyan)
+}
+
+.stat span {
+    font-size: .8rem;
+    color: var(--gray)
+}
+
+.opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: var(--panel2);
+    border: 2px solid var(--line);
+    font-weight: 600;
+    min-height: 52px;
+    transition: border-color .15s, transform .15s
+}
+
+.opt:hover:not(:disabled) {
+    border-color: var(--cyan);
+    transform: translateX(4px)
+}
+
+.opt:disabled {
+    cursor: default
+}
+
+.opt.right {
+    border-color: var(--green);
+    background: rgba(0, 230, 118, .16)
+}
+
+.opt.wrong {
+    border-color: var(--red);
+    background: rgba(255, 77, 109, .16)
+}
+
+.fb {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: var(--r);
+    border: 2px solid
+}
+
+.fb.ok {
+    border-color: var(--green);
+    background: rgba(0, 230, 118, .1)
+}
+
+.fb.bad {
+    border-color: var(--red);
+    background: rgba(255, 77, 109, .1)
+}
+
+.fb p {
+    margin: 8px 0 14px
+}
+
+.hintbox {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--yellow);
+    background: rgba(255, 193, 7, .08);
+    border-radius: 8px
+}
+
+.medal {
+    text-align: center;
+    padding: 16px 10px
+}
+
+.medal .ico {
+    font-size: 2.4rem;
+    display: block
+}
+
+.medal.locked {
+    filter: grayscale(1);
+    opacity: .45
+}
+
+.medal.on {
+    border-color: var(--purple);
+    box-shadow: 0 0 18px rgba(121, 82, 232, .4)
+}
+
+.toast {
+    background: var(--panel2);
+    border: 1px solid var(--cyan);
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin-top: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .5);
+    animation: slidein .35s, fadeout .4s 3s forwards
+}
+
+.toast.gold {
+    border-color: var(--yellow);
+    color: var(--yellow);
+    font-weight: 700
+}
+
+.toast.err {
+    border-color: var(--red)
+}
+
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 10, 20, .75);
+    display: grid;
+    place-items: center;
+    z-index: 50;
+    padding: 16px
+}
+
+.modal {
+    max-width: 440px;
+    width: 100%;
+    animation: pop .25s
+}
+
+.modal .row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap
+}
+
+.modal .row .btn {
+    flex: 1
+}

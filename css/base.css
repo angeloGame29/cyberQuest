@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+  margin: 0
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-title);
+  letter-spacing: .02em
+}
+
+h1 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: var(--cyan)
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 28px 0 12px
+}
+
+h3 {
+  font-size: 1rem
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none
+}
+
+input {
+  font: inherit
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0, 217, 255, .05) 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg, rgba(0, 217, 255, .05) 1px, transparent 1px) 0 0/44px 44px,
+    radial-gradient(circle at 80% 0, #0d2a55 0, transparent 55%), var(--navy)
+}
+
+.bg i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  opacity: .5;
+  box-shadow: 0 0 12px var(--cyan);
+  animation: float 9s linear infinite
+}
+
+.bg i:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s
+}
+
+.bg i:nth-child(2) {
+  left: 28%;
+  animation-delay: -3s;
+  background: var(--green)
+}
+
+.bg i:nth-child(3) {
+  left: 50%;
+  animation-delay: -6s
+}
+
+.bg i:nth-child(4) {
+  left: 68%;
+  animation-delay: -2s;
+  background: var(--purple)
+}
+
+.bg i:nth-child(5) {
+  left: 85%;
+  animation-delay: -5s
+}
+
+.bg i:nth-child(6) {
+  left: 40%;
+  animation-delay: -8s;
+  background: var(--green)
+}
+
+.muted {
+  color: var(--gray)
+}
+
+@media (prefers-reduced-motion:reduce) {
+  * {
+    animation-duration: .01s !important;
+    transition-duration: .01s !important
+  }
+}

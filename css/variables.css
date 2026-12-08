@@ -1,0 +1,18 @@
+:root {
+  --navy: #071426;
+  --panel: #0c2038;
+  --panel2: #10294a;
+  --blue: #0D47A1;
+  --cyan: #00D9FF;
+  --green: #00E676;
+  --purple: #7952E8;
+  --white: #F5F7FA;
+  --gray: #AAB7C4;
+  --red: #FF4D6D;
+  --yellow: #FFC107;
+  --r: 14px;
+  --gap: 16px;
+  --line: #1c3a60;
+  --f-title: 'Orbitron', system-ui, sans-serif;
+  --f-body: 'Inter', system-ui, sans-serif;
+}

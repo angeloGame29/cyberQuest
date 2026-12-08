@@ -1,0 +1,169 @@
+@keyframes float {
+    from {
+        transform: translateY(105vh)
+    }
+
+    to {
+        transform: translateY(-10vh)
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes slidein {
+    from {
+        opacity: 0;
+        transform: translateX(30px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes fadeout {
+    to {
+        opacity: 0;
+        transform: translateY(-8px)
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(.6);
+        opacity: 0
+    }
+
+    70% {
+        transform: scale(1.08)
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-10px)
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0)
+    }
+
+    20% {
+        transform: translateX(-12px)
+    }
+
+    40% {
+        transform: translateX(10px)
+    }
+
+    60% {
+        transform: translateX(-8px)
+    }
+
+    80% {
+        transform: translateX(6px)
+    }
+}
+
+@keyframes okpulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 230, 118, .7)
+    }
+
+    100% {
+        box-shadow: 0 0 0 26px rgba(0, 230, 118, 0)
+    }
+}
+
+@keyframes flash {
+    0% {
+        opacity: .5
+    }
+
+    100% {
+        opacity: 0
+    }
+}
+
+@keyframes bump {
+    50% {
+        transform: scale(1.35)
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translate(var(--dx), 105vh) rotate(var(--rot));
+        opacity: .9
+    }
+}
+
+.shake {
+    animation: shake .5s
+}
+
+.okpulse {
+    animation: okpulse .8s
+}
+
+.bump {
+    animation: bump .4s
+}
+
+.flash-bad {
+    position: fixed;
+    inset: 0;
+    background: var(--red);
+    pointer-events: none;
+    z-index: 40;
+    animation: flash .45s forwards
+}
+
+.flash-ok {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0, 230, 118, .35), transparent 70%);
+    pointer-events: none;
+    z-index: 40;
+    animation: flash .6s forwards
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 14px;
+    z-index: 45;
+    pointer-events: none;
+    animation: fall var(--t) ease-in forwards
+}
+
+.floatxp {
+    position: fixed;
+    z-index: 45;
+    font-family: var(--f-title);
+    font-weight: 800;
+    color: var(--green);
+    pointer-events: none;
+    animation: fadeout 1.2s forwards
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberQuest — Missão: Proteger o Mundo Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@600;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="shell">
+    <nav id="nav" aria-label="Menus principal">
+      <div class="brand">🛡️ <span>CYBERQUEST</span></div>
+      <button data-a="go" data-s="dash"><em>🏠</em><span>Central</span></button>
+      <button data-a="go" data-s="profile"><em>🏅</em><span>Conquistas</span></button>
+      <button data-a="about"><em>ℹ️</em><span>Sobre</span></button>
+      <button data-a="mute"><em id="sndIcon">🔊</em><span>Som</span></button>
+    </nav>
+    <div id="stage">
+      <header id="top"><span class="chip" id="chipLvl"></span><span class="chip bonus" id="chipBonus"></span></header>
+      <main id="view"></main>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
