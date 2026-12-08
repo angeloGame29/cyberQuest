@@ -29,7 +29,7 @@ const FACES = [
 // Personagens prontos: só definem a aparência (as roupas continuam as suas)
 const AVATARS = [
   { id: 'nox', name: 'Nox', look: { skin: 2, hair: 'short', hc: 0, beard: 'full', face: 'tongue' } },
-  { id: 'luna', name: 'Luna', look: { skin: 1, hair: 'long', hc: 6, beard: 'none', face: 'wink' } },
+  { id: 'Van', name: 'Van', look: { skin: 1, hair: 'long', hc: 6, beard: 'none', face: 'wink' } },
   { id: 'byte', name: 'Byte', look: { skin: 4, hair: 'curly', hc: 0, beard: 'goatee', face: 'grin' } },
   { id: 'kira', name: 'Kira', look: { skin: 0, hair: 'spiky', hc: 5, beard: 'none', face: 'cool' } },
   { id: 'zed', name: 'Zed', look: { skin: 3, hair: 'mohawk', hc: 7, beard: 'mustache', face: 'focus' } },
